@@ -1,0 +1,376 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>使用帮助 - 全景图片查看器</title>
+    <link rel="stylesheet" href="css/style.css">
+    <style>
+        .help-container {
+            max-width: 1000px;
+            margin: 0 auto;
+            padding: 2rem;
+            background: var(--bg-secondary);
+            border-radius: 12px;
+            margin-top: 2rem;
+        }
+        
+        .help-section {
+            margin-bottom: 3rem;
+        }
+        
+        .help-section h2 {
+            color: var(--primary-color);
+            border-bottom: 2px solid var(--primary-color);
+            padding-bottom: 0.5rem;
+            margin-bottom: 1.5rem;
+        }
+        
+        .help-section h3 {
+            color: var(--text-primary);
+            margin: 1.5rem 0 1rem 0;
+        }
+        
+        .help-section p {
+            line-height: 1.6;
+            margin-bottom: 1rem;
+        }
+        
+        .help-section ul, .help-section ol {
+            margin-left: 2rem;
+            margin-bottom: 1rem;
+        }
+        
+        .help-section li {
+            margin-bottom: 0.5rem;
+            line-height: 1.6;
+        }
+        
+        .feature-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 1.5rem;
+            margin: 2rem 0;
+        }
+        
+        .feature-card {
+            background: var(--bg-primary);
+            padding: 1.5rem;
+            border-radius: 8px;
+            border: 1px solid var(--border-color);
+        }
+        
+        .feature-card h4 {
+            color: var(--primary-color);
+            margin-bottom: 1rem;
+        }
+        
+        .keyboard-shortcuts {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 1rem;
+            margin: 1.5rem 0;
+        }
+        
+        .shortcut-item {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 0.75rem;
+            background: var(--bg-primary);
+            border-radius: 6px;
+            border: 1px solid var(--border-color);
+        }
+        
+        .shortcut-key {
+            background: var(--primary-color);
+            color: white;
+            padding: 0.25rem 0.5rem;
+            border-radius: 4px;
+            font-family: monospace;
+            font-weight: bold;
+        }
+        
+        .tech-specs {
+            background: var(--bg-primary);
+            padding: 1.5rem;
+            border-radius: 8px;
+            border: 1px solid var(--border-color);
+            margin: 1.5rem 0;
+        }
+        
+        .tech-specs table {
+            width: 100%;
+            border-collapse: collapse;
+        }
+        
+        .tech-specs th,
+        .tech-specs td {
+            padding: 0.75rem;
+            text-align: left;
+            border-bottom: 1px solid var(--border-color);
+        }
+        
+        .tech-specs th {
+            background: var(--bg-secondary);
+            color: var(--primary-color);
+            font-weight: bold;
+        }
+        
+        .back-btn {
+            display: inline-flex;
+            align-items: center;
+            gap: 0.5rem;
+            padding: 0.75rem 1.5rem;
+            background: var(--primary-color);
+            color: white;
+            text-decoration: none;
+            border-radius: 6px;
+            transition: all 0.3s ease;
+            margin-bottom: 2rem;
+        }
+        
+        .back-btn:hover {
+            background: var(--primary-hover);
+            transform: translateY(-2px);
+        }
+        
+        .contact-info {
+            background: linear-gradient(135deg, var(--primary-color), var(--secondary-color));
+            color: white;
+            padding: 2rem;
+            border-radius: 12px;
+            text-align: center;
+            margin: 2rem 0;
+        }
+        
+        .contact-info h3 {
+            margin-bottom: 1rem;
+        }
+        
+        .contact-info p {
+            margin-bottom: 0.5rem;
+        }
+        
+        @media (max-width: 768px) {
+            .help-container {
+                padding: 1rem;
+                margin-top: 1rem;
+            }
+            
+            .feature-grid {
+                grid-template-columns: 1fr;
+            }
+            
+            .keyboard-shortcuts {
+                grid-template-columns: 1fr;
+            }
+        }
+    </style>
+</head>
+<body>
+    <nav class="navbar">
+        <div class="nav-container">
+            <div class="nav-brand">
+                <h1>全景图片查看器</h1>
+            </div>
+            <div class="nav-links">
+                <a href="index.html">首页</a>
+                <a href="help.html" class="active">帮助</a>
+            </div>
+        </div>
+    </nav>
+
+    <main class="main-content">
+        <div class="help-container">
+            <a href="index.html" class="back-btn">
+                ← 返回首页
+            </a>
+
+            <div class="help-section">
+                <h2>欢迎使用全景图片查看器</h2>
+                <p>这是一个基于 Web 技术的全景图片查看器，支持 360° 全景图片的交互式查看。您可以通过鼠标或触摸操作来控制视角，体验沉浸式的全景浏览效果。</p>
+            </div>
+
+            <div class="help-section">
+                <h2>主要功能</h2>
+                <div class="feature-grid">
+                    <div class="feature-card">
+                        <h4>🖼️ 全景图片查看</h4>
+                        <p>支持 360° 全景图片查看，使用 Three.js 技术实现流畅的 3D 渲染效果。</p>
+                    </div>
+                    <div class="feature-card">
+                        <h4>📁 文件上传</h4>
+                        <p>支持拖拽上传和点击上传两种方式，操作简单便捷。</p>
+                    </div>
+                    <div class="feature-card">
+                        <h4>🎮 交互控制</h4>
+                        <p>鼠标拖拽控制视角，滚轮缩放，支持触摸设备操作。</p>
+                    </div>
+                    <div class="feature-card">
+                        <h4>🔄 自动旋转</h4>
+                        <p>可开启自动旋转模式，自动展示全景图片的各个角度。</p>
+                    </div>
+                    <div class="feature-card">
+                        <h4>🖥️ 全屏模式</h4>
+                        <p>支持全屏查看，提供更加沉浸式的观看体验。</p>
+                    </div>
+                    <div class="feature-card">
+                        <h4>📱 响应式设计</h4>
+                        <p>完美适配桌面和移动设备，在各种屏幕尺寸下都有良好体验。</p>
+                    </div>
+                </div>
+            </div>
+
+            <div class="help-section">
+                <h2>使用说明</h2>
+                
+                <h3>1. 上传全景图片</h3>
+                <ul>
+                    <li><strong>拖拽上传：</strong>将全景图片文件直接拖拽到上传区域</li>
+                    <li><strong>点击上传：</strong>点击上传区域或"选择文件"按钮，在弹出的文件选择器中选择图片</li>
+                    <li><strong>支持格式：</strong>JPG、JPEG、PNG、WebP</li>
+                    <li><strong>文件大小：</strong>最大支持 50MB</li>
+                </ul>
+
+                <h3>2. 查看全景图片</h3>
+                <ul>
+                    <li><strong>视角控制：</strong>按住鼠标左键拖拽来改变视角方向</li>
+                    <li><strong>缩放控制：</strong>使用鼠标滚轮进行缩放操作</li>
+                    <li><strong>触摸操作：</strong>在移动设备上支持单指拖拽和双指缩放</li>
+                    <li><strong>重置视角：</strong>点击"重置视角"按钮回到初始位置</li>
+                </ul>
+
+                <h3>3. 功能按钮</h3>
+                <ul>
+                    <li><strong>自动旋转：</strong>开启/关闭自动旋转模式</li>
+                    <li><strong>全屏模式：</strong>进入/退出全屏查看模式</li>
+                    <li><strong>重置视角：</strong>将视角重置到初始位置</li>
+                    <li><strong>下载图片：</strong>下载当前查看的全景图片</li>
+                    <li><strong>加载新图片：</strong>返回上传界面，加载新的全景图片</li>
+                </ul>
+            </div>
+
+            <div class="help-section">
+                <h2>键盘快捷键</h2>
+                <div class="keyboard-shortcuts">
+                    <div class="shortcut-item">
+                        <span>全屏模式</span>
+                        <span class="shortcut-key">F</span>
+                    </div>
+                    <div class="shortcut-item">
+                        <span>重置视角</span>
+                        <span class="shortcut-key">R</span>
+                    </div>
+                    <div class="shortcut-item">
+                        <span>自动旋转</span>
+                        <span class="shortcut-key">A</span>
+                    </div>
+                    <div class="shortcut-item">
+                        <span>加载新图片</span>
+                        <span class="shortcut-key">N</span>
+                    </div>
+                    <div class="shortcut-item">
+                        <span>退出全屏</span>
+                        <span class="shortcut-key">ESC</span>
+                    </div>
+                </div>
+            </div>
+
+            <div class="help-section">
+                <h2>技术规格</h2>
+                <div class="tech-specs">
+                    <table>
+                        <thead>
+                            <tr>
+                                <th>项目</th>
+                                <th>规格</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <tr>
+                                <td>支持的图片格式</td>
+                                <td>JPG, JPEG, PNG, WebP</td>
+                            </tr>
+                            <tr>
+                                <td>最大文件大小</td>
+                                <td>50 MB</td>
+                            </tr>
+                            <tr>
+                                <td>渲染技术</td>
+                                <td>Three.js + WebGL</td>
+                            </tr>
+                            <tr>
+                                <td>浏览器要求</td>
+                                <td>支持 WebGL 的现代浏览器</td>
+                            </tr>
+                            <tr>
+                                <td>推荐分辨率</td>
+                                <td>2048×1024 或更高</td>
+                            </tr>
+                            <tr>
+                                <td>图片比例</td>
+                                <td>2:1 (等距圆柱投影)</td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+
+            <div class="help-section">
+                <h2>常见问题</h2>
+                
+                <h3>Q: 什么是全景图片？</h3>
+                <p>A: 全景图片是一种 360° 的图片格式，通常使用等距圆柱投影（Equirectangular）方式制作，可以展示完整的球形视野。</p>
+
+                <h3>Q: 如何制作全景图片？</h3>
+                <p>A: 您可以使用全景相机、手机全景模式，或者使用专业软件（如 PTGui、Hugin）将多张照片拼接成全景图片。</p>
+
+                <h3>Q: 为什么图片加载很慢？</h3>
+                <p>A: 全景图片通常文件较大，加载时间取决于图片大小和网络速度。建议使用压缩后的图片以提高加载速度。</p>
+
+                <h3>Q: 支持哪些浏览器？</h3>
+                <p>A: 支持所有现代浏览器，包括 Chrome、Firefox、Safari、Edge 等。需要浏览器支持 WebGL 技术。</p>
+
+                <h3>Q: 移动设备上如何操作？</h3>
+                <p>A: 在移动设备上，您可以使用单指拖拽来改变视角，双指缩放来放大缩小图片。</p>
+
+                <h3>Q: 图片显示异常怎么办？</h3>
+                <p>A: 请确保图片是标准的等距圆柱投影格式，比例为 2:1。如果问题持续，请尝试使用其他格式的图片。</p>
+            </div>
+
+            <div class="help-section">
+                <h2>最佳实践</h2>
+                <ul>
+                    <li><strong>图片质量：</strong>使用高质量的全景图片可以获得更好的观看体验</li>
+                    <li><strong>文件大小：</strong>在保证质量的前提下，适当压缩图片可以提高加载速度</li>
+                    <li><strong>图片比例：</strong>确保图片比例为 2:1，这是标准的全景图片格式</li>
+                    <li><strong>浏览器性能：</strong>在性能较低的设备上，可能需要使用较小尺寸的图片</li>
+                    <li><strong>网络环境：</strong>在网络较慢的环境下，建议使用压缩后的图片</li>
+                </ul>
+            </div>
+
+            <div class="help-section">
+                <h2>技术支持</h2>
+                <div class="contact-info">
+                    <h3>需要帮助？</h3>
+                    <p>如果您在使用过程中遇到任何问题，或者有功能建议，欢迎联系我们。</p>
+                    <p>我们致力于为您提供最好的全景图片查看体验。</p>
+                </div>
+            </div>
+
+            <div class="help-section">
+                <h2>版本信息</h2>
+                <p><strong>版本：</strong>1.0.0</p>
+                <p><strong>更新日期：</strong>2024年</p>
+                <p><strong>技术栈：</strong>HTML5, CSS3, JavaScript, Three.js</p>
+                <p><strong>兼容性：</strong>现代浏览器，支持 WebGL</p>
+            </div>
+        </div>
+    </main>
+
+    <footer style="text-align: center; padding: 2rem; color: var(--text-secondary); border-top: 1px solid var(--border-color); margin-top: 3rem;">
+        <p>&copy; 2024 全景图片查看器. 基于 Three.js 技术构建.</p>
+    </footer>
+</body>
+</html>

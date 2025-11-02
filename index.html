@@ -1,0 +1,135 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>全景图片查看器</title>
+    <link rel="stylesheet" href="css/style.css">
+    <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🌐</text></svg>">
+</head>
+<body>
+    <!-- 简化的标题栏 -->
+    <header class="app-header">
+        <div class="header-container">
+            <div class="app-title">
+                <span class="title-icon">🌐</span>
+                <span class="title-text">全景图片查看器</span>
+            </div>
+        </div>
+    </header>
+
+    <!-- 主内容区域 -->
+    <main class="main-content">
+        <!-- 上传区域 -->
+        <section class="upload-section" id="uploadSection">
+            <div class="upload-container">
+                <div class="upload-area" id="uploadArea">
+                    <div class="upload-icon">📁</div>
+                    <h3>上传全景图片</h3>
+                    <p>拖拽图片文件到此处，或点击下方按钮选择文件</p>
+                    <p class="file-types">支持格式：JPG、PNG、WebP</p>
+                    <button class="upload-btn" id="uploadBtn">选择文件</button>
+                    <input type="file" id="fileInput" accept="image/jpeg,image/jpg,image/png,image/webp" style="display: none;">
+                </div>
+                <div class="upload-progress" id="uploadProgress" style="display: none;">
+                    <div class="progress-bar">
+                        <div class="progress-fill" id="progressFill"></div>
+                    </div>
+                    <div class="progress-text" id="progressText">上传中... 0%</div>
+                </div>
+            </div>
+        </section>
+
+        <!-- 全景查看器区域 -->
+        <section class="viewer-section" id="viewerSection" style="display: none;">
+            <div class="viewer-container">
+                <!-- Three.js 画布容器 -->
+                <div class="panorama-viewer" id="panoramaViewer">
+                    <canvas id="panoramaCanvas"></canvas>
+                    
+                    <!-- 加载动画 -->
+                    <div class="loading-overlay" id="loadingOverlay">
+                        <div class="loading-spinner"></div>
+                        <div class="loading-text">正在加载全景图片...</div>
+                    </div>
+                    
+                    <!-- 操作提示 -->
+                    <div class="viewer-hints" id="viewerHints">
+                        <div class="hint-item">
+                            <span class="hint-icon">🖱️</span>
+                            <span class="hint-text">拖拽查看</span>
+                        </div>
+                        <div class="hint-item">
+                            <span class="hint-icon">🔍</span>
+                            <span class="hint-text">滚轮缩放</span>
+                        </div>
+                    </div>
+                </div>
+                
+                <!-- 控制面板 -->
+                <div class="control-panel" id="controlPanel">
+                    <div class="control-group">
+                        <button class="control-btn" id="backToHomeBtn" title="返回主页">
+                            <span class="btn-icon">🏠</span>
+                            <span class="btn-text">返回主页</span>
+                        </button>
+                        <button class="control-btn" id="fullscreenBtn" title="全屏查看">
+                            <span class="btn-icon">⛶</span>
+                            <span class="btn-text">全屏</span>
+                        </button>
+                        <button class="control-btn" id="autoRotateBtn" title="自动旋转">
+                            <span class="btn-icon">🔄</span>
+                            <span class="btn-text">自动旋转</span>
+                        </button>
+                    </div>
+                    
+                    <div class="image-info" id="imageInfo">
+                        <div class="info-item">
+                            <span class="info-label">文件名：</span>
+                            <span class="info-value" id="fileName">-</span>
+                        </div>
+                        <div class="info-item">
+                            <span class="info-label">文件大小：</span>
+                            <span class="info-value" id="fileSize">-</span>
+                        </div>
+                        <div class="info-item">
+                            <span class="info-label">图片尺寸：</span>
+                            <span class="info-value" id="imageDimensions">-</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <!-- 错误提示模态框 -->
+    <div class="modal-overlay" id="errorModal" style="display: none;">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h3>错误提示</h3>
+                <button class="modal-close" id="modalClose">&times;</button>
+            </div>
+            <div class="modal-body">
+                <p id="errorMessage">发生了未知错误</p>
+            </div>
+            <div class="modal-footer">
+                <button class="action-btn secondary" id="modalOkBtn">确定</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- 成功提示 -->
+    <div class="toast" id="successToast" style="display: none;">
+        <div class="toast-content">
+            <span class="toast-icon">✅</span>
+            <span class="toast-message" id="toastMessage">操作成功</span>
+        </div>
+    </div>
+
+    <!-- JavaScript 库和模块 -->
+    <script src="lib/three.min.js"></script>
+    <script src="js/upload.js?v=1.1"></script>
+    <script src="js/panorama.js?v=1.1"></script>
+    <script src="js/app.js?v=1.1"></script>
+</body>
+</html>
